@@ -1,0 +1,7 @@
+# Pinned for the optional backbone.workers step (DECISIONS D7). Python 3.11 or newer.
+# Made with `pip freeze` in a clean venv after `pip install -r requirements-workers.txt` (2026-12-07).
+# The core build needs none of this.
+numpy==2.5.5
+pandas==3.1.2
+python-dateutil==4.0.0
+tzdata==2026.6

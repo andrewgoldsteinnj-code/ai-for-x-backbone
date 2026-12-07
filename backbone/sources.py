@@ -27,3 +27,14 @@ SOURCES = [
      "url": "https://www.census.gov/naics/2022NAICS/2-6%20digit_2022_Codes.xlsx",
      "version": "NAICS 2022 code list", "license": "US Census Bureau, public domain"},
 ]
+
+# Only for the optional pandas step (python -m backbone.fetch --workers). About 600 MB.
+WORKER_SOURCES = [
+    {"name": "acs_pums_2024", "file": "csv_pus.zip",
+     "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip",
+     "version": "ACS 2024 1-year person-level PUMS (CSV, parts a and b)",
+     "license": "US Census Bureau, public domain"},
+    {"name": "acs_pums_dictionary_2024", "file": "PUMS_Data_Dictionary_2024.csv",
+     "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2024.csv",
+     "version": "ACS PUMS 2024 data dictionary", "license": "US Census Bureau, public domain"},
+]

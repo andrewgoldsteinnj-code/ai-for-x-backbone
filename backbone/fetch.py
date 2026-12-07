@@ -1,11 +1,13 @@
 """Download the raw files into raw/ and write raw/SOURCES.json with a SHA-256 for each.
 
-    python -m backbone.fetch
+    python -m backbone.fetch             # the core build's files
+    python -m backbone.fetch --workers   # also the 2024 ACS person file (about 600 MB) for backbone.workers
 
 Files already in raw/ are kept; delete one to fetch it again. Network use is
 limited to the URLs in backbone/sources.py. The Census BTOS and Economic Census
 files are public. Nothing here sends any data about you.
 """
+import argparse
 import datetime
 import hashlib
 import json
@@ -14,7 +16,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from backbone.sources import SOURCES
+from backbone.sources import SOURCES, WORKER_SOURCES
 
 RAW = Path(__file__).resolve().parent.parent / "raw"
 ALLOWED_HOSTS = {"www.onetcenter.org", "www.census.gov", "www2.census.gov"}
@@ -41,11 +43,16 @@ def download(url: str, dest: Path) -> None:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", action="store_true", help="also fetch the ACS files for backbone.workers")
+    args = ap.parse_args()
     RAW.mkdir(exist_ok=True)
     manifest_path = RAW / "SOURCES.json"
     old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     out = {}
-    for s in SOURCES:
+    # Worker files are listed once they are present, so a plain fetch never drops them from the manifest.
+    optional = [s for s in WORKER_SOURCES if args.workers or (RAW / s["file"]).exists()]
+    for s in SOURCES + optional:
         dest = RAW / s["file"]
         if dest.exists():
             print(f"have  {s['file']}")
