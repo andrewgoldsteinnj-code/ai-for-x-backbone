@@ -2,6 +2,14 @@
 
 ## Done
 
+### 2026-12-07: optional worker step with pandas
+- Recovered the earlier `build.py` and `views.sql` from an earlier chat, then ported its person-file work to `backbone/workers.py` (pandas, optional; D7). Reads the 2024 ACS person file from the zip in chunks: about 20 seconds.
+- Adds occupation and industry workers tables, the O*NET-to-PUMS map (992 of 1,016 matched, the same count as the earlier Sheet) and an `industry_priority` table (D8).
+- Cross-check against the earlier Sheet's stated figures: school bus drivers 59.9% (60%), crossing guards 48.7% (49%), court reporters 48.0% (48%), farmers 42.8% (43%); truck transportation tops the priority sort.
+- Found and fixed: PUMS industry codes with placeholders (22S, 3MS) are not three-digit NAICS; only 88% of workers get a three-digit industry.
+- 6 new tests on a tiny made-up person file; 16 pass with pandas, and the pandas file skips itself without it.
+- Not done: the tracking CSVs (not recoverable), the OSV scan of the pandas pins.
+
 ### 2026-12-07: v0.1 from public sources
 - `backbone/fetch.py` downloads 7 public files, checks the host, and records SHA-256, size and retrieval date. `backbone/build.py` rebuilds `backbone.sqlite` in about 5 seconds: 96 industries, 1,016 occupations, 31,821 software rows, 8,189 titles.
 - Real-data checks on this build: truck transportation 170,286 establishments, the same as the CBP total for NAICS 484. Of 96 industries, 66 have a BTOS average, 83 have CBP counts and 78 have Economic Census counts.
