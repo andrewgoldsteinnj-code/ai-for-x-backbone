@@ -31,11 +31,16 @@ def sha256(path: Path) -> str:
 
 
 def download(url: str, dest: Path) -> None:
-    host = urllib.parse.urlsplit(url).hostname
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https":
+        raise ValueError(f"refusing non-https URL scheme {parts.scheme!r}")
+    host = parts.hostname
     if host not in ALLOWED_HOSTS:
         raise ValueError(f"refusing to fetch from {host!r}")
     req = urllib.request.Request(url, headers={"User-Agent": "ai-for-x-backbone"})
     tmp = dest.with_suffix(dest.suffix + ".part")
+    # URL is https only and the host is on ALLOWED_HOSTS (checked above); file:// cannot reach here.
+    # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
     with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as out:
         while chunk := resp.read(1 << 20):
             out.write(chunk)

@@ -1,4 +1,6 @@
-import zipfile, re, xml.etree.ElementTree as ET
+# Reads only the O*NET and Census workbooks that fetch.py downloaded from its fixed host list.
+# defusedxml is not used because it would be a new dependency (CLAUDE.md: ask Andrew first).
+import zipfile, re, xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml
 NS={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
 def col(ref):
     n=0
