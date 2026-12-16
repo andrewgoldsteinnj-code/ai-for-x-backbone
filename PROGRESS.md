@@ -16,3 +16,6 @@
 - Found while building: CBP 2023 is NAICS 2017 (D5) and its legal-form rows double count (only `lfo` "-" is used).
 - 10 tests, written on tiny made-up inputs, pass locally.
 - Not done: ACS age and self-employment, occupation-to-industry link, CI (see NEXT.md).
+
+## 2026-12-16: portfolio wording cleanup
+- Removed billing and chat references from the README limits.
