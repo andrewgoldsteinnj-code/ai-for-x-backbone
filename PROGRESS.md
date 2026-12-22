@@ -16,3 +16,6 @@
 - Found while building: CBP 2023 is NAICS 2017 (D5) and its legal-form rows double count (only `lfo` "-" is used).
 - 10 tests, written on tiny made-up inputs, pass locally.
 - Not done: ACS age and self-employment, occupation-to-industry link, CI (see NEXT.md).
+
+### 2026-12-22: README wording
+- Replaced the "CI is blocked by billing" wording in README.md and NEXT.md. This repo has no CI workflow yet, and that is the plain reason the dependencies are not scanned. 16 tests pass locally.

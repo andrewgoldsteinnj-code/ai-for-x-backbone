@@ -59,7 +59,7 @@ With the worker step: truck transportation tops `industry_priority` (AI use 8.0%
 - **Industries are three-digit only.** Four- to six-digit detail is not loaded.
 - **Worker tables (optional step).** PUMS groups some occupations (for example 1110XX), so every O*NET occupation in a group shows the group's numbers; `pums_match` says exact, grouped or none (24 of 1,016 O*NET occupations match none). Small samples are noisy: check `sample_n`. PUMS industry codes mix digits with placeholders (22S, 3MS) and construction is the single code 23, so only 88% of workers get a three-digit industry, and construction has none. Occupations are linked to industries only through these person records.
 - **`industry_priority`** averages whatever signals an industry has (at least three of four) and shows `signals_used`. Industries missing a signal, like gas stations without a size share, are scored on fewer.
-- **Dependencies not scanned yet.** `pandas` and its three dependencies are pinned, but the OSV scan the lab uses isn't set up here (CI is blocked by billing).
+- **Dependencies not scanned yet.** `pandas` and its three dependencies are pinned, but the OSV scan the lab uses isn't set up here, and this repo has no CI workflow yet.
 - **Checked against the earlier Sheet only in part.** The four occupation shares above agree. Industry and occupation counts, and the tracking tabs (review status, MCP catalog, new titles), were not compared or ported: their CSVs weren't recoverable.
 - The core build was written fresh from the public files. The worker step is a port of the earlier `build.py` (recovered from an earlier chat) with its handling of missing data fixed.
 
