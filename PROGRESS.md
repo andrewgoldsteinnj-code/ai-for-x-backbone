@@ -22,3 +22,9 @@
 
 ## 2026-12-16: portfolio wording cleanup
 - Removed billing and chat references from the README limits.
+
+## 2026-12-29: CI and baseline files
+- Added `.github/workflows/ci.yml` (tests plus the shared appsec pipeline, pinned), `scripts/check.sh` and `.appsec-check.env`, SECURITY.md, CODEOWNERS, Dependabot config and a PR template, with `tests/test_repo_hygiene.py` (DECISIONS D10).
+- The pandas pins are now scanned in CI, so the README limit "Dependencies not scanned yet" and the NEXT item are removed.
+- `CLAUDE.md` says to run `scripts/check.sh` before every push or PR.
+- No change to the build, sources, tables or results.

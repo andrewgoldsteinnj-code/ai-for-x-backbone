@@ -1,0 +1,27 @@
+# Version updates for the pinned Python packages and GitHub Actions (SHA pins).
+# Every Dependabot PR still goes through CI and Andrew's review.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    # pandas and the packages it pulls in are locked together (DECISIONS D7). A bump of
+    # one alone can fail the install, so they are one group and one PR.
+    groups:
+      pandas:
+        patterns:
+          - "pandas"
+          - "numpy"
+          - "python-dateutil"
+          - "tzdata"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
