@@ -7,7 +7,6 @@
 - **Compare against the old Sheet** once its numbers can be read, and explain any differences.
 - **CI** as a first workflow: `pytest -q` and a gitleaks scan.
 - **Four- to six-digit industry detail.**
-- **Scan the pandas dependencies with OSV-Scanner in CI** as the lab does.
 - **Phase out pandas** if wanted (D7): rewrite `backbone/workers.py` with `csv` and dicts and check it against the pandas output.
 - **Sector-level fallback for industries with no three-digit data** (construction is the single PUMS code 23).
 - **Re-run `backbone.workers`** after each new core build, since it adds to that database.

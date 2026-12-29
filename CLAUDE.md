@@ -17,3 +17,4 @@ Read DECISIONS.md before starting work. Log finished work in PROGRESS.md.
 - Tests must pass before finishing: `pytest -q`. Tests use tiny made-up inputs and need no network.
 - `raw/` and `backbone.sqlite` are never committed. `python -m backbone.fetch` then `python -m backbone.build` recreate them (add `--workers` and `python -m backbone.workers` for the optional pandas step).
 - Dev tools: `pip install -r requirements-dev.txt`.
+- Before every push or PR, run `scripts/check.sh` and paste its summary block into the PR description. GitHub Actions may be unavailable, so don't rely on it. `scripts/check.sh --install-hook` runs it on every push.
