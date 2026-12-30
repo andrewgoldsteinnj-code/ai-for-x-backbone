@@ -133,6 +133,23 @@ def pums_labels(dictionary_path):
     return out
 
 
+def percent_ranks(industries):
+    """Each signal as a percent rank, 0 to 1, among the industries that have it.
+
+    Lower AI use ranks high, and so do smaller establishments, an older workforce and more
+    self-employment. Ties share the lowest rank. A missing value stays missing, and a signal
+    that only one industry has gets no ranks at all, because one value has nothing to be ranked against.
+    """
+    ranks = pd.DataFrame(index=industries.index)
+    for s in SIGNALS:
+        x = industries[s]
+        # percent rank among the rows that have the signal: (rank - 1) / (n - 1); ties share the lowest rank
+        r = x.rank(method="min", ascending=(s != "ai_use_pct"))
+        n = x.notna().sum()
+        ranks["r_" + s] = (r - 1) / (n - 1) if n > 1 else float("nan")
+    return ranks
+
+
 def priority(industries):
     """Equal-weight percentile ranks, 0 to 1, on up to four signals, then their mean.
 
@@ -142,13 +159,7 @@ def priority(industries):
     This is a sorting aid, not a measurement (DECISIONS D8).
     """
     df = industries.copy()
-    ranks = pd.DataFrame(index=df.index)
-    for s in SIGNALS:
-        x = df[s]
-        # percent rank among the rows that have the signal: (rank - 1) / (n - 1); ties share the lowest rank
-        r = x.rank(method="min", ascending=(s != "ai_use_pct"))
-        n = x.notna().sum()
-        ranks["r_" + s] = (r - 1) / (n - 1) if n > 1 else float("nan")
+    ranks = percent_ranks(df)
     df["signals_used"] = ranks.notna().sum(axis=1)
     df["priority_score"] = ranks.mean(axis=1).round(3)
     df.loc[df["signals_used"] < MIN_SIGNALS, "priority_score"] = float("nan")
