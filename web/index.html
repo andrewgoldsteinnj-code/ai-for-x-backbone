@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI for X backbone: how the priority score works</title>
+<meta name="description" content="Pick a made-up industry and see how its priority score is worked out from four public numbers, and what changes when a number is missing. Runs in your browser. No server, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>AI for X backbone: how the priority score works</h1>
+  <p class="lede">The backbone is a small database of public US data for one question: which industries are using AI least. An optional table in it sorts industries by a priority score. On this page you pick one made-up industry at a time and see how the score is worked out from four numbers, and what happens when a number is missing. It runs a JavaScript copy of the scoring rule in your browser. No server runs, nothing leaves your browser, and every industry and number here is made up.</p>
+  <noscript><p class="notice">This page needs JavaScript to work out the scores. It sends nothing anywhere.</p></noscript>
+
+  <section aria-labelledby="h-pick">
+    <h2 id="h-pick">1. Pick a sample industry</h2>
+    <p>Each sample is a made-up row shaped like a row of the backbone's <code>industry_priority</code> table. Letters stand in for names, so no real industry is described.</p>
+    <label for="industry">Sample industry</label>
+    <select id="industry"></select>
+    <p class="meta" id="industry-note"></p>
+    <p class="meta">Try F (AI use suppressed), G (a size class withheld), K (tops every number, on 95 sampled workers) and L (only one number), then switch to counting a missing number as 0 in step 3.</p>
+  </section>
+
+  <section aria-labelledby="h-numbers">
+    <h2 id="h-numbers">2. Its four numbers and its score</h2>
+    <p>Each number becomes a rank from 0 to 1 among the sample industries that have it, where 1 is the strongest lead. An industry beats another on a number when it has lower AI use, or a higher share. Equal numbers beat nobody. The rank is how many of the others it beats, divided by how many others have the number.</p>
+    <ul class="signals" id="signals"></ul>
+    <p class="verdict" id="score" aria-live="polite"></p>
+    <p class="meta" id="place"></p>
+    <p class="meta">The score is the plain average of the ranks the industry has. A missing number is skipped, and the score says how many numbers it rests on. With fewer than three it gets no score (DECISIONS D8). The score does not weight a share by how many workers were sampled for it.</p>
+  </section>
+
+  <section aria-labelledby="h-missing">
+    <h2 id="h-missing">3. What if a number is missing?</h2>
+    <p>The build never turns a missing number into 0, because a 0 would read as a real measurement (DECISIONS D4). Here you can see why. Mark one of this industry's numbers as not measured, or count every missing number on the page as 0, and watch the score and the place change. These controls are this page's own. Picking another industry puts the marks back.</p>
+    <fieldset class="switches">
+      <legend>Mark this industry's number as not measured</legend>
+      <label class="check"><input type="checkbox" id="w-ai-use"> AI use</label>
+      <label class="check"><input type="checkbox" id="w-small"> Small establishments</label>
+      <label class="check"><input type="checkbox" id="w-older"> Workers 55 or older</label>
+      <label class="check"><input type="checkbox" id="w-self"> Self-employed workers</label>
+    </fieldset>
+    <fieldset class="switches">
+      <legend>How a missing number is handled, for every industry</legend>
+      <label class="check"><input type="radio" name="fill" id="fill-skip" checked> Skipped, and the score says how many numbers it rests on (what the build does)</label>
+      <label class="check"><input type="radio" name="fill" id="fill-zero"> Counted as 0 (what the build never does)</label>
+    </fieldset>
+    <div class="result" id="compare" aria-live="polite"></div>
+    <p class="buttons"><button type="button" id="reset">Put everything back</button></p>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <h2 id="h-all">4. All twelve, sorted</h2>
+    <p>Highest score first, under the handling picked in step 3. Industries with no score come last. Equal scores share a place.</p>
+    <div class="scroll" id="ranking"></div>
+  </section>
+
+  <footer>
+    <p>Every industry here is a made-up sample, and so is every number. The real table is built by fetching public Census and O*NET files and running the build yourself, which this page does not do. See the <a href="https://github.com/andrewgoldsteinnj-code/ai-for-x-backbone">code on GitHub</a>.</p>
+    <p>Limits: this page is a copy of the ranking and averaging in <code>backbone/workers.py</code>, kept honest by a test that runs both on the same industries and compares the ranks, the number of numbers used and the score, not the Python itself. It does not read Census or O*NET data. The marks and the count-as-0 switch are this page's own and are not part of the build. The score is a sorting aid, not a measurement (DECISIONS D8), and a rank among twelve made-up industries says nothing about the 96 real ones. Built with Claude Code.</p>
+  </footer>
+</main>
+<script src="priority.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

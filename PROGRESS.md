@@ -28,3 +28,11 @@
 - The pandas pins are now scanned in CI, so the README limit "Dependencies not scanned yet" and the NEXT item are removed.
 - `CLAUDE.md` says to run `scripts/check.sh` before every push or PR.
 - No change to the build, sources, tables or results.
+
+## 2026-12-30: browser page for the priority score (D11)
+- `web/`: a static page with a JavaScript copy of `percent_ranks()` and `priority()`, 12 made-up industries, and two things the build does not have: marking a number as not measured, and counting a missing number as 0. It opens the way the build handles a gap. No dependency, no request, no storage, strict content security policy.
+- `percent_ranks()` is split out of `priority()` in `backbone/workers.py` with no change in what it computes, so the tests can compare the ranks as well as the score. The existing worker tests pass unchanged.
+- New tests: the copy against pandas on the samples, generated sets with ties and gaps, exact halves, marks and place; the page script against a stand-in page, checked against the Python; the sample; the page's rules. `scripts/mutate_web_copy.py` runs the deliberate-edit experiment, and `tests/page_run.js` is the stand-in page.
+- `/web/` is in CODEOWNERS, and `tests/test_repo_hygiene.py` checks it.
+- Deliberate-edit run: 81 wrong edits to the page's files, 80 caught by the tests, 1 survived and is listed as equivalent (equal scores in the sort, which JavaScript keeps in order anyway). `pytest -q`: 183 passed, 27 from before and 156 new.
+- Not done: a page on real numbers. The Census and O*NET hosts could not be reached from the build environment (NEXT.md).

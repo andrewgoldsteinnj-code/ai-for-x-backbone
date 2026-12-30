@@ -51,6 +51,10 @@ Lowest recent AI use among industries with a solid average: gasoline stations an
 
 With the worker step: truck transportation tops `industry_priority` (AI use 8.0%, 88% of establishments under 20 employees, 29% of workers 55 or older, 22% self-employed). Oldest large occupations by share 55 or older: school bus drivers 59.9%, crossing guards 48.7%, court reporters 48.0%, farmers and ranchers 42.8%. These match the figures the earlier Sheet reported (60%, 49%, 48%, 43%), a useful check that the rebuild agrees with it.
 
+## Try the priority score in a browser
+
+`web/` is a page that shows how the priority score is worked out (DECISIONS D8, D11). You pick one made-up industry, see its four numbers, their ranks and its score, then mark a number as not measured, or count every missing number as 0, to see what the build avoids. It runs a JavaScript copy of the ranking and averaging in `backbone/workers.py`, makes no requests, and every industry on it is made up. The copy is held to the Python by tests that run both on the same industries and compare the ranks, the number of numbers used and the score exactly, and by a script that edits the copy wrongly on purpose to see whether the tests notice. [web/README.md](web/README.md) has the files, those results and where the copy differs from the Python.
+
 ## Known limits
 
 - **BTOS** asks whether a business used AI "in any of its business functions" in the last two weeks. It is a sample survey. Many subsector cells are suppressed, so the average covers 0 to 3 periods and `ai_use_periods` says which. Its rates are lower than vendor and trade surveys, which sample differently. The files now word the question as "Super Intelligence or SI (formerly AI)"; the data is the same series.
@@ -60,6 +64,7 @@ With the worker step: truck transportation tops `industry_priority` (AI use 8.0%
 - **Worker tables (optional step).** PUMS groups some occupations (for example 1110XX), so every O*NET occupation in a group shows the group's numbers; `pums_match` says exact, grouped or none (24 of 1,016 O*NET occupations match none). Small samples are noisy: check `sample_n`. PUMS industry codes mix digits with placeholders (22S, 3MS) and construction is the single code 23, so only 88% of workers get a three-digit industry, and construction has none. Occupations are linked to industries only through these person records.
 - **`industry_priority`** averages whatever signals an industry has (at least three of four) and shows `signals_used`. Industries missing a signal, like gas stations without a size share, are scored on fewer.
 - **Checked against the earlier Sheet only in part.** The four occupation shares above agree. Industry and occupation counts, and the tracking tabs (review status, MCP catalog, new titles), were not compared or ported: their CSVs weren't recoverable.
+- **The browser page runs a copy of the scoring rule, not the build.** It is JavaScript beside the Python, kept honest by tests and not by sharing code. It uses 12 made-up industries, so it says nothing about the real table, and its marks and count-as-0 switch are a what-if that the build does not have (D11).
 - The core build was written fresh from the public files. The worker step is a port of an earlier `build.py`, with its handling of missing data fixed.
 
 ## Built with Claude Code
